@@ -389,9 +389,9 @@ class Pathfinder:
     ) -> bool:
         """Checks if a tile is traversable for the given NPC."""
 
-        if ignore_collisions: #the player can walk anywhere if you force return true for everyone
+        if ignore_collisions: #the player can walk anywhere if you force return true
             return True
-        keyys = self.npc_manager._on_map._data #seems to make the game really slow, but cures hissyfit python throws.
+        keyys = self.npc_manager._on_map._data #special follower code start. This loads the key so we can check it exists, otherwise python yells at you.
         if 'follower_slug' in keyys:
             follower = self.npc_manager._on_map._data['follower_slug']
             if follower.tile_pos == tile:
